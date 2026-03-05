@@ -1,0 +1,39 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: kb_db
+      POSTGRES_USER: kb_user
+      POSTGRES_PASSWORD: kb_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      # База знаний
+
+      - pg_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    depends_on:
+      - db
+    # - docker compose сам читает файл .env для подстановки ${VAR}
+    # - но чтобы переменные попали ВНУТРЬ контейнера api, подключаем env_file
+    env_file:
+      - .env
+    # (опционально) дублируем через environment, чтобы явно было видно, что уходит в контейнер
+    environment:
+      APP_TITLE: ${APP_TITLE}
+      KB_DIR: ${KB_DIR}
+      DATABASE_URL: ${DATABASE_URL}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL}
+      TOP_K: ${TOP_K}
+      MIN_SIM: ${MIN_SIM}
+      QA_ANSWER_THRESHOLD: ${QA_ANSWER_THRESHOLD}
+      QA_MAYBE_THRESHOLD: ${QA_MAYBE_THRESHOLD}
+      RAG_MIN_SCORE: ${RAG_MIN_SCORE}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pg_data:

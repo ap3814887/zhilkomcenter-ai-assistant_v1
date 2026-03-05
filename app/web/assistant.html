@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Демо-страница: чат-ассистент Жилкомцентр" />
+  <title>ООО «Жилкомцентр» • Демо ассистента</title>
+
+  <!--
+    Максимально близкая визуализация (как на zkc-nk.ru):
+    - подключаем реальные CSS сайта с абсолютными URL
+    - строим DOM, похожий на главную
+  -->
+  <!-- Основные стили сайта (абсолютные URL, чтобы работало на localhost) -->
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/templates/self/normalize.css" />
+  <!-- fonts are important for pixel-perfect button sizes -->
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/js/ui/fonts/opensans/ui.font.opensans.min.css" />
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/templates/self/bootstrap.css" />
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/templates/self/style.css" />
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/templates/self/stylesheet.css" />
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/templates/self/styles.css" />
+  <link rel="stylesheet" href="https://zkc-nk.ru/bitrix/templates/self/template_styles.css" />
+
+  <!-- Наши небольшие правки + стили виджета (под палитру сайта) -->
+  <link rel="stylesheet" href="/static/assistant.css" />
+</head>
+
+<body>
+  <!-- Header (похоже на главную zkc-nk.ru) -->
+  <div class="header">
+    <div class="container">
+      <div class="row logorow">
+        <a href="https://zkc-nk.ru/" class="logotype col-xs-5 col-sm-5 col-md-6 col-lg-6" aria-label="Жилкомцентр"></a>
+        <div class="btns col-xs-7 col-sm-7 col-md-6 col-lg-6 text-right">
+          <!-- +/- масштаб как на сайте (визуально) -->
+          <div class="sn_zoom">
+            <button type="button" class="sn_zoom_minus btn btn-primary" aria-label="Уменьшить">-</button>
+          </div>
+          <div class="sn_zoom sn_zoom_plus">
+            <button type="button" class="sn_zoom_plus btn btn-primary" aria-label="Увеличить">+</button>
+          </div>
+
+          <a href="https://zkc-nk.ru/?POOR_VIEW=YES" class="poorVisionBtn" target="_blank" rel="noreferrer">Версия для слабовидящих</a>
+          <a class="input_ppu_btn" href="#input_ppu">Передать показания</a>
+          <div style="clear:both"></div>
+
+          <!-- Кнопки регистрации/входа (SVG как на сайте) -->
+          <a class="registration" href="https://zkc-nk.ru/registratsiya/" target="_blank" rel="noreferrer" aria-label="Регистрация">
+            <svg xmlns="http://www.w3.org/2000/svg" width="173.851" height="46" viewBox="0 0 173.851 46" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="regGrad" x1="0" x2="0" y1="1" y2="0">
+                  <stop offset="0" stop-color="#FF3200" />
+                  <stop offset="1" stop-color="#E98745" />
+                </linearGradient>
+                <linearGradient id="regShine" x1="0" x2="0" y1="1" y2="0">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.2" />
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="regClip">
+                  <polygon points="158.518,46 0,46 0,0 158.518,0 173.851,23" />
+                </clipPath>
+              </defs>
+              <polygon fill="url(#regGrad)" points="158.518,46 0,46 0,0 158.518,0 173.851,23" />
+              <path clip-path="url(#regClip)" fill="url(#regShine)" d="M295,0H0v15.976c0,0,65.906,5,147.5,5s147.5-5,147.5-5V0z" />
+              <text x="18" y="30" fill="#fff" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="700">РЕГИСТРАЦИЯ</text>
+            </svg>
+          </a>
+
+          <a class="enter" href="https://zkc-nk.ru/" target="_blank" rel="noreferrer" aria-label="Вход">
+            <svg xmlns="http://www.w3.org/2000/svg" width="136.482" height="46" viewBox="0 0 136.482 46" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="enterGrad" x1="0" x2="0" y1="1" y2="0">
+                  <stop offset="0" stop-color="#70C634" />
+                  <stop offset="1" stop-color="#C8FE5A" />
+                </linearGradient>
+                <linearGradient id="enterShine" x1="0" x2="0" y1="1" y2="0">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.2" />
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="enterClip">
+                  <polygon points="0,46 136.482,46 136.482,0 0,0 15.333,23" />
+                </clipPath>
+              </defs>
+              <polygon fill="url(#enterGrad)" points="0,46 136.482,46 136.482,0 0,0 15.333,23" />
+              <path clip-path="url(#enterClip)" fill="url(#enterShine)" d="M136.482,0h-295v15.976c0,0,65.906,5,147.5,5s147.5-5,147.5-5V0z" />
+              <text x="50" y="30" fill="#006731" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="800">ВХОД</text>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="moreinfo_bottom" style="display:block;">
+    <div class="moreinfo_arrow"></div>
+  </div>
+
+  <div class="container clearfix content">
+    <!-- Search row -->
+    <div class="row wrap_search">
+      <div class="sub_wrap_search clearfix">
+        <div class="row">
+          <div class="search col-xs-12 col-sm-5 col-md-6 col-lg-7">
+            <div class="search-form">
+              <form action="https://zkc-nk.ru/poisk/" target="_blank" rel="noreferrer">
+                <span class="input_search col-xs-10">
+                  <input type="text" name="q" maxlength="50" placeholder="поиск по сайту" class="tooltipstered" />
+                </span>
+                <div class="call_back_btn_div col-xs-2">
+                  <button name="s" type="submit" class="col-xs-12 call_back_btn">Найти</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="header__contacts col-xs-12 col-sm-4 col-md-3 col-lg-2">
+            <div class="call_back_btn contacts__btn">
+              <a href="https://zkc-nk.ru/ofisy-obsluzhivaniya/" target="_blank" rel="noreferrer">Офисы обслуживания</a>
+            </div>
+          </div>
+
+          <div class="call_back col-xs-12 col-sm-3 col-md-3 col-lg-3">
+            <button
+              type="button"
+              class="call_back_btn"
+              onclick="window.open('https://zkc-nk.ru/', '_blank', 'noreferrer')"
+            >
+              Напишите нам
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="row wrap_tabs">
+      <ul class="nav nav-tabs">
+        <li class="active nav-tab_1 col-xs-6 col-md-5"><a data-toggle="tab" href="#panel1">Физическим лицам</a></li>
+        <li style="float:right" class="nav-tab_2 col-xs-6 col-md-5"><a data-toggle="tab" href="#panel2">Юридическим лицам</a></li>
+      </ul>
+      <div class="sn_helper_background"></div>
+
+      <div class="tab-content" style="border-top-right-radius:20px;border-top-left-radius:0px;">
+        <div id="panel1" class="tab-pane fade in active">
+          <ul class="menu menu__sized noliststyle">
+            <li><a class="notreg" href="https://zkc-nk.ru/scheta/sostoyanie-scheta.php" target="_blank" rel="noreferrer"><img src="https://zkc-nk.ru/bitrix/templates/self/img/block-01.png" alt="Счета"></a></li>
+            <li><a class="notreg" href="https://zkc-nk.ru/platezhi/istoriya-platezhey.php" target="_blank" rel="noreferrer"><img src="https://zkc-nk.ru/bitrix/templates/self/img/block-02.png" alt="Платежи"></a></li>
+            <li><a class="notreg" href="https://zkc-nk.ru/pribory-ucheta/vvod-pokazaniy-priborov-ucheta.php" target="_blank" rel="noreferrer"><img src="https://zkc-nk.ru/bitrix/templates/self/img/block-03.png" alt="Приборы учета"></a></li>
+            <li><a class="notreg" href="https://zkc-nk.ru/personalnoe/moi-profil.php" target="_blank" rel="noreferrer"><img src="https://zkc-nk.ru/bitrix/templates/self/img/block-04.png" alt="Персональное"></a></li>
+            <li><a class="notreg" href="https://zkc-nk.ru/obshchaya-informatsiya/uslugi-i-protsedury.php" target="_blank" rel="noreferrer"><img src="https://zkc-nk.ru/bitrix/templates/self/img/block-05.png" alt="Общая информация"></a></li>
+            <li><a class="notreg" href="https://zkc-nk.ru/prinadlezhnost-zhilfonda/" target="_blank" rel="noreferrer"><img src="https://zkc-nk.ru/bitrix/templates/self/img/block-08.png" alt="Принадлежность жилфонда"></a></li>
+          </ul>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="news_left">
+                <div class="news">
+                  <div class="news_title clearfix">
+                    <a href="https://zkc-nk.ru/novosti/" class="right_title_news" target="_blank" rel="noreferrer">Все новости</a>
+                    <div style="display:inline-block;margin-right:-100px;" class="text-center">Новости</div>
+                  </div>
+
+                  <a href="https://zkc-nk.ru/novosti/" class="row rel" target="_blank" rel="noreferrer">
+                    <div class="div_news_img col-xs-2"><img src="https://zkc-nk.ru/bitrix/templates/self/img/logo-sinergo.png" alt="Новость"></div>
+                    <div class="div_wrap col-xs-9 col-xs-offset-1 col-md-offset-1 col-lg-10 col-lg-offset-0">
+                      <div class="div_news_date">Демо</div>
+                      <div class="div_news_text">Новости отображаются как на сайте (для примера)</div>
+                      <span class="more">Подробнее &gt;&gt;</span>
+                    </div>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="news_right">
+                <div class="news">
+                  <div class="news_title clearfix">
+                    <div id="input_ppu" style="display:inline-block;" class="text-center">Ввод показаний ПУ</div>
+                  </div>
+
+                  <form id="form" action="" onsubmit="return false;">
+                    <div class="input_ppu">
+                      <input type="text" class="form-control tooltipstered" placeholder="Лицевой счет" />
+                      <input type="text" class="form-control form__cool_water tooltipstered" placeholder="Холодная вода" />
+                      <input type="text" class="form-control form__hot_water tooltipstered" placeholder="Горячая вода" />
+                      <input type="text" class="form-control form__heat_water tooltipstered" placeholder="Отопление" />
+                      <button type="submit" class="btn btn-primary">Отправить</button>
+                    </div>
+                    <div class="zkc-demo-note">(форма демонстрационная — данные не отправляются)</div>
+                  </form>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel2" class="tab-pane fade">
+          <div class="shared" style="padding: 18px 10px;">
+            <strong>Раздел для юридических лиц</strong><br>
+            Для демо оставлено кратко. Структура и стили совпадают с основной страницей.
+          </div>
+        </div>
+
+        <div style="clear:both"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row wrap_footer">
+        <div class="col-md-4 col-sm-4 col-xs-4">
+          © 2015-2026 ООО ЖИЛКОМЦЕНТР.<br>
+          Справочно-информационный портал услуг ЖКХ.
+        </div>
+        <div class="col-xs-4 col-sm-4 col-lg-4">
+          <a target="_blank" rel="noreferrer" href="http://www.sinergo.ru/" style="display:block;width:150px;margin:0 auto;margin-top:10px;">
+            <img class="snSINFooterlogo" src="https://zkc-nk.ru/bitrix/templates/self/img/logo-sinergo.png" alt="Синерго">
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-4 col-xs-4 text-right">
+          <b><span style="font-size:22px;">8 (3843) 79-06-13</span></b><br>
+          Информационная служба
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Чат‑виджет ассистента (всегда открыт по умолчанию, можно свернуть) -->
+  <div id="chatWidget" class="zkc-chat-widget" aria-label="Чат-ассистент">
+    <div class="zkc-chat-header">
+      <div class="zkc-chat-title">
+        <div class="zkc-chat-avatar-wrap" aria-hidden="true">
+          <img class="zkc-chat-avatar" src="/static/assistant_avatar.svg" alt="" />
+          <span class="zkc-chat-dot" aria-hidden="true"></span>
+        </div>
+        <div>
+          <div class="zkc-chat-name">Ассистент Жилкомцентра</div>
+          <div class="zkc-chat-sub">Быстрая справка по сайту</div>
+        </div>
+      </div>
+      <button id="chatClose" class="zkc-chat-close" type="button" aria-label="Свернуть">—</button>
+    </div>
+
+    <div id="chatMessages" class="zkc-chat-messages" role="log" aria-live="polite"></div>
+
+    <form id="chatForm" class="zkc-chat-form">
+      <input id="chatInput" class="zkc-chat-input" type="text" placeholder="Например: телефон" autocomplete="off" />
+      <button class="zkc-chat-send" type="submit" aria-label="Отправить">
+        <span aria-hidden="true">▶</span>
+      </button>
+    </form>
+  </div>
+
+  <button id="chatFab" class="zkc-chat-fab" type="button" aria-label="Открыть чат">💬</button>
+
+  <!-- Для вкладок (Bootstrap) -->
+  <script src="https://zkc-nk.ru/bitrix/templates/self/js/jquery.1.11.3.min.js"></script>
+  <script src="https://zkc-nk.ru/bitrix/templates/self/js/bootstrap.min.js"></script>
+
+  <!-- Наш скрипт виджета -->
+  <script src="/static/assistant.js" defer></script>
+</body>
+</html>

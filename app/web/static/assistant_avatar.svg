@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Милый чат-бот (аватар)">
+  <defs>
+    <!-- Синий градиент фона -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2EA7FF"></stop>
+      <stop offset="1" stop-color="#0B5ED7"></stop>
+    </linearGradient>
+
+    <!-- Блик -->
+    <radialGradient id="shine" cx="30%" cy="25%" r="65%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"></stop>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+    </radialGradient>
+
+    <!-- Тень -->
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#08214A" flood-opacity="0.25"></feDropShadow>
+    </filter>
+
+    <!-- Мягкая внутренняя тень для "лица" -->
+    <filter id="inner" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dx="0" dy="2"></feOffset>
+      <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+      <feComposite in="blur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow"></feComposite>
+      <feColorMatrix in="innerShadow" type="matrix" values="0 0 0 0 0.04
+                0 0 0 0 0.25
+                0 0 0 0 0.60
+                0 0 0 0.35 0"></feColorMatrix>
+      <feComposite in2="SourceGraphic" operator="over"></feComposite>
+    </filter>
+
+    <!-- Градиент "лица" робота -->
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"></stop>
+      <stop offset="1" stop-color="#EAF4FF"></stop>
+    </linearGradient>
+
+    <!-- Градиент экрана (глаза) -->
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B5ED7" stop-opacity="0.95"></stop>
+      <stop offset="1" stop-color="#2EA7FF" stop-opacity="0.85"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- КРУГЛЫЙ АВАТАР -->
+  <circle cx="128" cy="128" r="120" fill="url(#bg)"></circle>
+  <circle cx="128" cy="128" r="120" fill="url(#shine)"></circle>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="4"></circle>
+
+  <!-- Милый чат-ботик -->
+  <g filter="url(#shadow)">
+    <!-- Антенна -->
+    <path d="M128 52 C128 42 136 36 146 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="8" stroke-linecap="round"></path>
+    <circle cx="150" cy="33" r="10" fill="#FFFFFF" opacity="0.95"></circle>
+    <circle cx="150" cy="33" r="5" fill="#2EA7FF"></circle>
+
+    <!-- Ушки/наушники -->
+    <rect x="60" y="106" width="22" height="62" rx="11" fill="#FFFFFF" opacity="0.95"></rect>
+    <rect x="174" y="106" width="22" height="62" rx="11" fill="#FFFFFF" opacity="0.95"></rect>
+
+    <!-- Голова -->
+    <rect x="72" y="78" width="112" height="120" rx="34" fill="url(#face)" filter="url(#inner)"></rect>
+
+    <!-- Внутренний "экран" -->
+    <rect x="92" y="106" width="72" height="52" rx="18" fill="url(#screen)"></rect>
+
+    <!-- Глаза (милые) -->
+    <g>
+      <circle cx="114" cy="132" r="10" fill="#FFFFFF" opacity="0.95"></circle>
+      <circle cx="142" cy="132" r="10" fill="#FFFFFF" opacity="0.95"></circle>
+      <circle cx="117" cy="134" r="4" fill="#0A2A5A" opacity="0.9"></circle>
+      <circle cx="145" cy="134" r="4" fill="#0A2A5A" opacity="0.9"></circle>
+      <!-- блики -->
+      <circle cx="112" cy="128" r="3" fill="#FFFFFF" opacity="0.9"></circle>
+      <circle cx="140" cy="128" r="3" fill="#FFFFFF" opacity="0.9"></circle>
+    </g>
+
+    <!-- Румянец -->
+    <ellipse cx="96" cy="158" rx="10" ry="6" fill="#FF6FAE" opacity="0.35"></ellipse>
+    <ellipse cx="160" cy="158" rx="10" ry="6" fill="#FF6FAE" opacity="0.35"></ellipse>
+
+    <!-- Улыбка -->
+    <path d="M112 168 C120 176 136 176 144 168" fill="none" stroke="#0B5ED7" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"></path>
+
+    <!-- Маленькая "пузырь-чат" иконка справа снизу -->
+    <g transform="translate(160 182)">
+      <rect x="-8" y="-22" width="44" height="30" rx="12" fill="#FFFFFF" opacity="0.95"></rect>
+      <path d="M4 8 L0 24 L14 10" fill="#FFFFFF" opacity="0.95"></path>
+      <circle cx="8" cy="-7" r="3.5" fill="#2EA7FF"></circle>
+      <circle cx="18" cy="-7" r="3.5" fill="#2EA7FF"></circle>
+      <circle cx="28" cy="-7" r="3.5" fill="#2EA7FF"></circle>
+    </g>
+  </g>
+</svg>
