@@ -11,8 +11,8 @@
 
 ### 1) Клонировать проект
 ```bash
-git clone https://github.com/<USER>/<REPO>.git
-cd <REPO>
+git clone https://github.com/ap3814887/zhilkomcenter-ai-assistant_v1.git
+cd zhilkomcenter-ai-assistant_v1
 2) Подготовить переменные окружения
 cp .env.example .env
 
