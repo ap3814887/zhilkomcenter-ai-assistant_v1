@@ -1,0 +1,7 @@
+﻿stage;route;status;passed;elapsed_ms;detail
+before;health;200;1;18,191;{'database': True, 'knowledge_base': True, 'models': True}
+seq_10;health;200;1;10,91;{'database': True, 'knowledge_base': True, 'models': True}
+seq_50;health;200;1;10,002;{'database': True, 'knowledge_base': True, 'models': True}
+seq_100;health;200;1;10,173;{'database': True, 'knowledge_base': True, 'models': True}
+seq_500;health;200;1;10,922;{'database': True, 'knowledge_base': True, 'models': True}
+after_load;live;200;1;2,372;

@@ -1,0 +1,20 @@
+{
+  "version": "0.7.8",
+  "start_utc": "2026-11-25T01:39:31.371650+00:00",
+  "rate_per_min": 1000,
+  "concurrent_limit": 4,
+  "mode": "fast",
+  "sequential_start_interval_s": 0.0,
+  "warmup_count": 5,
+  "chat_worker_threads": 12,
+  "encoder_parallel_calls": 2,
+  "search_cache_size": 256,
+  "query_vector_cache_size": 256,
+  "dataset_sha256": "f48d40bd2b32c87c7f5ae880d27420f8edeed3953bc966b64ea6ac808def10b9",
+  "client_platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "client_python": "3.12.16",
+  "visible_cpus": 12,
+  "transport": "HTTP inside Compose network, fresh connection; no retries",
+  "status": "completed",
+  "end_utc": "2026-11-25T01:39:40.343355+00:00"
+}

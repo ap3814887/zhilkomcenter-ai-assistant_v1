@@ -1,0 +1,27 @@
+{
+  "model": "cointegrated/rubert-tiny2",
+  "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "epochs": 3,
+  "seed": 74,
+  "threads": 2,
+  "train_rows": 579,
+  "cards": 94,
+  "trained_parameters": 767184,
+  "train_loss": [
+    0.18227415416061568,
+    0.15142200207772033,
+    0.13475442179744107
+  ],
+  "before": {
+    "queries": 94,
+    "top1_equivalent_answer": 53,
+    "top3_equivalent_answer": 75
+  },
+  "after": {
+    "queries": 94,
+    "top1_equivalent_answer": 54,
+    "top3_equivalent_answer": 75
+  },
+  "dataset_sha256": "b457150f76aa72700f5c87560f7d6bc1a7575097636d9ae9e7cbf05342898ea3",
+  "weights_sha256": "5df7de18882d3067139a716c01597147f640639c0a2cb6d18fe14966c8e8e22c"
+}

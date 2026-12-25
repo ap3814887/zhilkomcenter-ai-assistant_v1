@@ -1,8 +1,10 @@
 ---
 category: handbook
 title: Справочник абонента (ООО «Жилкомцентр»)
-version: 1
-updated_at: 2026-02-12
+version: 2
+updated_at: 2026-10-30
+source_title: "Справочник абонента"
+source_url: "https://zkc-nk.ru/obshchaya-informatsiya/spravochnik_abonenta.php"
 source_files:
   - 50_subscriber_handbook.md
 ---

@@ -245,10 +245,10 @@
       <button id="chatClose" class="zkc-chat-close" type="button" aria-label="Свернуть">—</button>
     </div>
 
-    <div id="chatMessages" class="zkc-chat-messages" role="log" aria-live="polite"></div>
+    <div id="chatMessages" role="log" aria-live="polite" aria-relevant="additions" class="zkc-chat-messages" role="log" aria-live="polite"></div>
 
     <form id="chatForm" class="zkc-chat-form">
-      <input id="chatInput" class="zkc-chat-input" type="text" placeholder="Например: телефон" autocomplete="off" />
+      <input id="chatInput" maxlength="500" aria-label="Вопрос ассистенту" class="zkc-chat-input" type="text" placeholder="Например: телефон" autocomplete="off" />
       <button class="zkc-chat-send" type="submit" aria-label="Отправить">
         <span aria-hidden="true">▶</span>
       </button>

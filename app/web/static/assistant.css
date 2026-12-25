@@ -324,6 +324,60 @@
 .zkc-chat-send:hover { filter: brightness(1.02); transform: translateY(-1px); }
 .zkc-chat-send:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; transform: none; }
 
+
+
+/* clickable sources */
+.sources {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.12);
+}
+
+.sources-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.62);
+  margin-bottom: 6px;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 6px 6px 0;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(113, 198, 52, 0.35);
+  background: rgba(113, 198, 52, 0.10);
+  color: #0b5ea8;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+
+.source-link::after {
+  content: "↗";
+  margin-left: 5px;
+  font-size: 11px;
+  opacity: .75;
+}
+
+.source-link:hover {
+  background: rgba(113, 198, 52, 0.18);
+  border-color: rgba(113, 198, 52, 0.55);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.source-link-disabled {
+  color: rgba(15, 23, 42, 0.55);
+  cursor: default;
+}
+
+.source-link-disabled::after {
+  content: "";
+}
+
 @media (max-width: 420px) {
   .zkc-chat-widget {
     width: calc(100vw - 24px);

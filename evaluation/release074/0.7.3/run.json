@@ -1,0 +1,52 @@
+{
+  "complete": true,
+  "code_version": "0.7.3",
+  "alias_count": 418,
+  "aliases_sha256": "0c21179392906f6bb90f20b581aa29fc325a5611953f841cebc91b9f00d6a256",
+  "started_utc": "2026-11-19T11:41:02.281788+00:00",
+  "modes": [
+    "exact",
+    "trigram",
+    "semantic",
+    "fragments",
+    "cascade"
+  ],
+  "knowledge_base_fingerprint": "e7447d3c2365faf128610e11463a10aa7c35b977f53efc92a5acfb40f658323d",
+  "document_sha256": "a494df584a3864e95d9654b06997e53abbbe320b6bebab04ef5fd000fb262ea7",
+  "dataset_sha256": "f48d40bd2b32c87c7f5ae880d27420f8edeed3953bc966b64ea6ac808def10b9",
+  "rules_sha256": "4d7edfff3591481e6cba81e436007b35ebf62c68bc7502d5430dfad9812f27ba",
+  "project_settings": {
+    "app_version": "0.7.3",
+    "embedding_model": "cointegrated/rubert-tiny2",
+    "embedding_revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+    "spacy_model": "ru_core_news_sm",
+    "chunk_size": 900,
+    "chunk_overlap": 140,
+    "min_sim": 0.55,
+    "rag_min_score": 0.8,
+    "top_k": 4,
+    "hybrid_answer_threshold": 0.7,
+    "hybrid_maybe_threshold": 0.6,
+    "adaptive_threshold_enabled": true,
+    "short_query_tokens": 2,
+    "short_query_threshold_bonus": 0.05,
+    "hybrid_semantic_weight": 0.65,
+    "hybrid_trigram_weight": 0.25,
+    "hybrid_category_weight": 0.1,
+    "domain_filter_enabled": true,
+    "domain_min_score": 0.01
+  },
+  "rewrite_used": false,
+  "trigram_cutoff_exclusive": 0.2,
+  "hybrid_calibration": {
+    "selected_base": 0.65,
+    "configured_base": 0.7,
+    "tested_bases": [
+      0.65,
+      0.675,
+      0.7
+    ],
+    "calibration_size": 24,
+    "calibration_sha256": "9e9f188413f89fbcd7793e7332f7bd937ac46beff2563bdec820cda790ad90dd"
+  }
+}

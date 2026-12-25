@@ -1,39 +1,42 @@
-
 services:
   db:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_DB: kb_db
-      POSTGRES_USER: kb_user
-      POSTGRES_PASSWORD: kb_pass
-    ports:
-      - "5432:5432"
+      POSTGRES_DB: ${POSTGRES_DB:-kb_db}
+      POSTGRES_USER: ${POSTGRES_USER:-kb_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kb_pass}
     volumes:
-      # База знаний
-
       - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
 
   api:
     build: .
     depends_on:
-      - db
-    # - docker compose сам читает файл .env для подстановки ${VAR}
-    # - но чтобы переменные попали ВНУТРЬ контейнера api, подключаем env_file
+      db:
+        condition: service_healthy
     env_file:
       - .env
-    # (опционально) дублируем через environment, чтобы явно было видно, что уходит в контейнер
     environment:
-      APP_TITLE: ${APP_TITLE}
-      KB_DIR: ${KB_DIR}
-      DATABASE_URL: ${DATABASE_URL}
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL}
-      TOP_K: ${TOP_K}
-      MIN_SIM: ${MIN_SIM}
-      QA_ANSWER_THRESHOLD: ${QA_ANSWER_THRESHOLD}
-      QA_MAYBE_THRESHOLD: ${QA_MAYBE_THRESHOLD}
-      RAG_MIN_SCORE: ${RAG_MIN_SCORE}
+      CHAT_WORKER_THREADS: "${CHAT_WORKER_THREADS:-12}"
+      ENCODER_CPU_THREADS: "${ENCODER_CPU_THREADS:-1}"
+      ENCODER_PARALLEL_CALLS: "${ENCODER_PARALLEL_CALLS:-2}"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kb_user}:${POSTGRES_PASSWORD:-kb_pass}@db:5432/${POSTGRES_DB:-kb_db}
     ports:
-      - "8000:8000"
+      - "${API_BIND_HOST:-127.0.0.1}:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 30s
+      timeout: 6s
+      start_period: 180s
+      retries: 3
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   pg_data:

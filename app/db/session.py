@@ -1,5 +1,7 @@
+from contextlib import nullcontext
+
 from sqlalchemy import create_engine, event
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import settings
 
@@ -31,3 +33,18 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+# Для HTTP-запроса соединение нужно только на время чтения из БД.
+# Загрузчик и эксперименты могут передавать собственную транзакцию.
+ReadSource = Session | sessionmaker[Session]
+
+
+async def get_read_source() -> sessionmaker[Session]:
+    return SessionLocal
+
+
+def read_session(source: ReadSource):
+    if isinstance(source, sessionmaker):
+        return source()
+    return nullcontext(source)

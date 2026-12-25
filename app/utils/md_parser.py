@@ -43,6 +43,11 @@ class ChunkItem:
     doc: str
     chunk_id: int
     text: str
+    question: str = ""
+
+    @property
+    def embedding_text(self):
+        return f"{self.question}\n{self.text}" if self.question else self.text
 
 
 _FRONTMATTER_RE = re.compile(r"(?s)\A---\s*\n.*?\n---\s*\n")
@@ -111,32 +116,18 @@ def parse_md_to_chunks(
     chunk_size: int = 900,
     chunk_overlap: int = 150,
 ) -> List[ChunkItem]:
-    '''Нарезка текста на чанки для RAG-поиска.
-
-    Ключевая цель чанков — быть "контекстными" и максимально семантически
-    однородными, чтобы запрос пользователя совпадал по смыслу с конкретным
-    фрагментом инструкции, а не с технической разметкой Markdown.
-
-    В базе знаний основной контент представлен в виде Q/A блоков. Поэтому для
-    RAG мы формируем чанки *из текстов ответов* (A-блоков), а не из всего файла:
-    - убираем YAML frontmatter;
-    - извлекаем Q/A через parse_md_to_qa;
-    - для каждого ответа строим один или несколько чанков (если ответ длинный),
-      используя скользящее окно chunk_size с перекрытием chunk_overlap.
-
-    Такой подход повышает вероятность успешного RAG (достижения порога),
-    потому что эмбеддинг чанка отражает конкретную инструкцию/объяснение,
-    а не смесь заголовков, вопросов и нескольких тем сразу.
-    '''
+    """Разбивает ответы на выдержки, сохраняя вопрос для вычисления эмбеддинга."""
+    if chunk_size <= 0 or not 0 <= chunk_overlap < chunk_size:
+        raise ValueError("Нужно 0 <= chunk_overlap < chunk_size")
     md = _strip_frontmatter(md_text)
 
     # Берём ответы из Q/A (самый "инструктивный" контент)
     qa_items = parse_md_to_qa(doc_name, md)
-    answers: List[str] = []
+    answers = []
     for qa in qa_items:
         ans = qa.answer.strip()
         if ans:
-            answers.append(ans)
+            answers.append((qa.question, ans))
 
     # Если Q/A не найден, делаем fallback: чистим Markdown и чанкуем весь текст
     if not answers:
@@ -147,12 +138,12 @@ def parse_md_to_chunks(
         cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
         if not cleaned:
             return []
-        answers = [cleaned]
+        answers = [("", cleaned)]
 
     chunks: List[ChunkItem] = []
     cid = 0
 
-    for ans in answers:
+    for question, ans in answers:
         start = 0
         text_len = len(ans)
 
@@ -161,9 +152,11 @@ def parse_md_to_chunks(
             chunk_text = ans[start:end].strip()
 
             if chunk_text:
-                chunks.append(ChunkItem(doc=doc_name, chunk_id=cid, text=chunk_text))
+                chunks.append(ChunkItem(doc=doc_name, chunk_id=cid, text=chunk_text, question=question))
                 cid += 1
 
+            if end == text_len:
+                break
             new_start = end - chunk_overlap
             if new_start <= start:
                 new_start = end

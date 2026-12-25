@@ -1,0 +1,23 @@
+services:
+  bench-db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: local_bench
+      POSTGRES_DB: postgres
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    environment:
+      DOMAIN_ENCODER_ENABLED: "true"
+      APP_VERSION: "0.7.8"
+      BENCH_ADMIN_URL: postgresql+psycopg://bench:local_bench@bench-db:5432/postgres
+    volumes:
+      - ./app:/app/app:ro
+      - ./knowledge_base:/app/knowledge_base:ro

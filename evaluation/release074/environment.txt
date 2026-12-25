@@ -1,0 +1,1 @@
+Проверка проведена на Linux, PostgreSQL 16.16 с расширениями pgvector и pg_trgm, Python 3.12, PyTorch 2.4.1+cpu, Transformers 4.44.2, spaCy 3.8.18, ru_core_news_sm 3.8.0. Реальный API проверен через Uvicorn. Скрипты Docker и Windows в этой среде не исполнялись. Протокол относится к комплекту базы и весов поставки.

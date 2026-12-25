@@ -1,0 +1,14 @@
+✔ rapid submit and chip clicks create one request (5.643547ms)
+✔ answer is assigned as text and source does not show a percentage (3.096572ms)
+✔ invalid source schemes are not clickable (2.490792ms)
+✔ validation errors are readable and release the input (1.652624ms)
+✔ timeout aborts fetch and releases the input (2.140563ms)
+✔ network failure releases the input (1.423071ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.96474

@@ -1,0 +1,12 @@
+services:
+  api:
+    environment:
+      RATE_LIMIT_PER_MINUTE: "${SEQ44_RATE:-30}"
+      SEQ44_MODE: "${SEQ44_MODE:-paced}"
+      MAX_CONCURRENT_REQUESTS: "4"
+    command: ["sh", "scripts/start.sh"]
+    volumes:
+      - ./app:/app/app:ro
+      - ./knowledge_base:/app/knowledge_base:ro
+    healthcheck:
+      interval: 30s

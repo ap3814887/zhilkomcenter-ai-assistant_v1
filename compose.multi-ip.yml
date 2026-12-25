@@ -1,0 +1,29 @@
+services:
+  client:
+    environment:
+      RYZEN_TUNING_ID: "${RYZEN_TUNING_ID:-}"
+      MULTI_RUN: "${MULTI_RUN:?missing MULTI_RUN}"
+    volumes:
+      - ./benchmark/multi_ip.py:/bench/multi_ip.py:ro
+      - ./test-results/multi-ip:/reports
+      - exchange:/sync
+    command: ["python", "/bench/multi_ip.py", "coordinate"]
+
+  virtual_user:
+    image: python:3.12-slim
+    environment:
+      RYZEN_TUNING_ID: "${RYZEN_TUNING_ID:-}"
+      MULTI_RUN: "${MULTI_RUN:?missing MULTI_RUN}"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./benchmark/client.py:/bench/client.py:ro
+      - ./benchmark/multi_ip.py:/bench/multi_ip.py:ro
+      - exchange:/sync
+    command: ["python", "/bench/multi_ip.py", "worker"]
+
+networks:
+  default:
+    internal: true
+
+volumes:
+  exchange:
